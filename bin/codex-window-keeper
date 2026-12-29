@@ -291,7 +291,7 @@ ping_account() {
   set +e
   ping_out="$("$TIMEOUT_BIN" "$PING_TIMEOUT" env "${env_args[@]+"${env_args[@]}"}" "$CODEX_BIN" exec \
     --ephemeral --ignore-user-config --ignore-rules --skip-git-repo-check \
-    -s read-only -m "$MODEL" -c "model_reasoning_effort=$REASONING_EFFORT" --json \
+    -s read-only -m "$MODEL" --effort "$REASONING_EFFORT" --json \
     "$PROMPT" < /dev/null 2>/dev/null)"
   ping_rc=$?
   set -e
